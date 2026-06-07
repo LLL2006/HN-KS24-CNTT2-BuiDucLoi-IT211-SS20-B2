@@ -1,0 +1,51 @@
+### 1. Login ADMIN
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "123456"
+}
+
+
+### 2. ADMIN xem toàn bộ artwork
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer PASTE_ADMIN_ACCESS_TOKEN_HERE
+
+
+### 3. Login ARTIST1
+POST http://localhost:8080/api/gallery/auth/login
+Content-Type: application/json
+
+{
+  "username": "artist1",
+  "password": "123456"
+}
+
+
+### 4. ARTIST1 xem artwork
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer PASTE_ARTIST_ACCESS_TOKEN_HERE
+
+
+### 5. Không truyền token
+GET http://localhost:8080/api/gallery/artworks
+
+
+### 6. Refresh token
+POST http://localhost:8080/api/gallery/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "PASTE_REFRESH_TOKEN_HERE"
+}
+
+
+### 7. Logout
+POST http://localhost:8080/api/gallery/auth/logout
+Authorization: Bearer PASTE_ACCESS_TOKEN_HERE
+
+
+### 8. Dùng lại token cũ sau logout
+GET http://localhost:8080/api/gallery/artworks
+Authorization: Bearer PASTE_OLD_ACCESS_TOKEN_HERE
